@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Enviar Carro para Venda</title>
+      <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+      <link rel="stylesheet" type="text/css" href="css/style.css">
+      <link rel="stylesheet" type="text/css" href="css/shelton.css">
+   </head>
+   <body>
+      <div class="header_section">
+         <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+               <a class="navbar-brand" href="index.html"><span class="navbar-brand-text">Shelton Car</span></a>
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+               <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav ml-auto">
+                     <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                     <li class="nav-item"><a class="nav-link" href="about.html">Sobre</a></li>
+                     <li class="nav-item"><a class="nav-link" href="gallery.html">Galeria</a></li>
+                     <li class="nav-item"><a class="nav-link" href="contact.html">Contacto</a></li>
+                  </ul>
+               </div>
+            </nav>
+         </div>
+      </div>
+      <div class="container layout_padding">
+         <div class="row">
+            <div class="col-md-8 offset-md-2">
+               <h2>Enviar Carro para Venda</h2>
+               <form id="venda-form" method="post" enctype="multipart/form-data">
+                  <div class="form-group">
+                     <label>Nome do proprietário</label>
+                     <input type="text" name="owner_name" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                     <label>Telefone</label>
+                     <input type="tel" name="phone" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                     <label>Email</label>
+                     <input type="email" name="email" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                     <label>Marca e modelo</label>
+                     <input type="text" name="model" class="form-control" required>
+                  </div>
+                  <div class="form-row">
+                     <div class="form-group col-md-4">
+                        <label>Ano</label>
+                        <input type="number" name="ano" class="form-control" min="1900" max="2026" required>
+                     </div>
+                     <div class="form-group col-md-4">
+                        <label>Quilometragem</label>
+                        <input type="text" name="km" class="form-control" required>
+                     </div>
+                     <div class="form-group col-md-4">
+                        <label>Preço pretendido</label>
+                        <input type="text" name="preco" class="form-control" required>
+                     </div>
+                  </div>
+                  <div class="form-row">
+                     <div class="form-group col-md-4">
+                        <label>Estado</label>
+                        <select name="estado" class="form-control" required>
+                           <option value="Usado">Usado</option>
+                           <option value="Novo">Novo</option>
+                        </select>
+                     </div>
+                     <div class="form-group col-md-4">
+                        <label>Transmissão</label>
+                        <select name="transmissao" class="form-control" required>
+                           <option value="Manual">Manual</option>
+                           <option value="Automático">Automático</option>
+                        </select>
+                     </div>
+                     <div class="form-group col-md-4">
+                        <label>Combustível</label>
+                        <select name="combustivel" class="form-control" required>
+                           <option>Gasolina</option>
+                           <option>Diesel</option>
+                           <option>Elétrico</option>
+                           <option>Híbrido</option>
+                        </select>
+                     </div>
+                  </div>
+                  <div class="form-group">
+                     <label>Descrição</label>
+                     <textarea name="descricao" class="form-control" rows="4"></textarea>
+                  </div>
+                  <div class="form-group">
+                     <label>Upload de fotos (mínimo 1, máximo 10)</label>
+                     <input type="file" name="fotos" id="fotos" class="form-control-file" accept="image/*" multiple required>
+                  </div>
+                  <div class="form-group text-center">
+                     <button type="submit" class="btn btn-primary" style="background:#B80F0A;border-color:#B80F0A;">Enviar anúncio</button>
+                  </div>
+               </form>
+            </div>
+         </div>
+      </div>
+      <div class="footer_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="footeer_logo"><span class="navbar-brand-text">Shelton Car</span></div></div>
+            </div>
+            <div class="footer_section_2">
+               <div class="row">
+                  <div class="col">
+                     <h4 class="footer_taital">Contactos</h4>
+                     <p class="footer_text">Email: sheltonbie655@gmail.com<br/>Telefone: +258 84 490 3229</p>
+                  </div>
+                  <div class="col">
+                     <h4 class="footer_taital">Direitos</h4>
+                     <p class="lorem_text">© Shelton Car — Todos os direitos reservados.</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <script src="js/jquery.min.js"></script>
+      <script src="js/popper.min.js"></script>
+      <script src="js/bootstrap.bundle.min.js"></script>
+      <script>
+         document.getElementById('venda-form').addEventListener('submit', function(e){
+            var files = document.getElementById('fotos').files;
+            if(!files || files.length < 1){
+               alert('Por favor anexe pelo menos 1 fotografia.');
+               e.preventDefault();
+               return false;
+            }
+            if(files.length > 10){
+               alert('O máximo é 10 fotos.');
+               e.preventDefault();
+               return false;
+            }
+            // Here you would typically submit the form via AJAX or let the server handle it
+         });
+      </script>
+   </body>
+</html>
